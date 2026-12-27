@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philadelphia Undercover — A Poster of Manhole Covers</title>
+<meta name="description" content="Philadelphia Undercover: a poster of Philadelphia's manhole covers, photographed by Eric L. Stern. Explore the interactive map and order your poster.">
+<meta property="og:title" content="Philadelphia Undercover — A Poster of Manhole Covers">
+<meta property="og:description" content="Scan the poster, explore the map. Every cover photographed on the streets of Philadelphia.">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111; --paper:#fff; --warm:#f5f2ee; --rule:#e4e0da; --muted:#6b665f;
+  --rust:#9c4a22; --iron:#1b1a19;
+  --font:"Open Sans","Myriad Pro","Segoe UI",Helvetica,Arial,sans-serif;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:var(--font);font-weight:400;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:#000;color:#fff;padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{text-decoration:none;font-weight:300;letter-spacing:.32em;font-size:.8rem;text-transform:uppercase;white-space:nowrap}
+.brand em{font-style:italic;letter-spacing:.04em;text-transform:none;font-size:1.05rem;margin-left:.5em}
+nav.main{display:flex;gap:28px;align-items:center}
+nav.main a{text-decoration:none;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+nav.main a:hover{color:var(--rust)}
+nav.main a.cta{border:1px solid var(--ink);padding:8px 16px}
+nav.main a.cta:hover{background:var(--ink);color:#fff}
+.burger{display:none;background:none;border:0;padding:10px;margin-right:-10px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.2s}
+
+/* hero */
+.hero{text-align:center;padding:56px 0 28px}
+.hero h1{margin:0;font-weight:300;line-height:1;font-size:clamp(1.55rem,6.3vw,5.2rem);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;white-space:nowrap}
+.hero .sub{display:block;font-style:italic;font-weight:300;font-size:clamp(2rem,6.8vw,5.4rem);letter-spacing:0;padding:0;text-transform:none;margin-top:.04em;line-height:1.1}
+.hero p.lede{max-width:600px;margin:22px auto 0;color:var(--muted);font-size:1.05rem;font-weight:300}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:28px 0 0}
+.btn{display:inline-block;text-decoration:none;font:inherit;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;padding:14px 28px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--rust);border-color:var(--rust)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mosaic{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;max-width:960px;margin:40px auto 0;padding:0 24px}
+.tile{display:block;aspect-ratio:3/4;overflow:hidden;background:#d9d4cc;position:relative}
+.tile img{width:100%;height:100% !important;object-fit:cover;transition:transform .35s}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.12)}
+.tile:focus-visible{outline:3px solid var(--rust);outline-offset:2px;z-index:2}
+.mosaic-note{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+
+/* generic sections */
+section{padding:84px 0}
+.eyebrow{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rust);font-weight:600;margin:0 0 14px}
+h2{font-weight:300;font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.12;margin:0 0 18px;letter-spacing:.01em}
+h2 em{font-style:italic}
+
+/* poster */
+.poster{background:var(--paper)}
+.poster .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.frame{background:var(--warm);padding:40px;display:flex;justify-content:center}
+.frame img{width:100%;max-width:400px;box-shadow:0 18px 40px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.12);border:1px solid #ddd}
+.poster p{font-weight:300;font-size:1.08rem;color:#333;margin:0 0 16px}
+.facts{list-style:none;padding:0;margin:26px 0;border-top:1px solid var(--rule)}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:.95rem}
+.facts span:first-child{letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;color:var(--muted);padding-top:3px}
+.facts span:last-child{text-align:right}
+.badge{display:inline-block;background:var(--warm);border-left:4px solid var(--rust);padding:10px 16px;font-size:.92rem;margin:0 0 24px}
+
+/* map */
+.mapsec{background:var(--iron);color:#fff;padding:84px 0 96px}
+.mapsec .eyebrow{color:#e0a06f}
+.mapsec h2{color:#fff}
+.mapsec .head{display:flex;justify-content:space-between;gap:32px;align-items:flex-end;flex-wrap:wrap;margin-bottom:28px}
+.mapsec .head p{max-width:560px;color:#cfc9c0;font-weight:300;font-size:1.08rem;margin:0}
+.mapsec .btn{background:#fff;color:var(--ink);border-color:#fff}
+.mapsec .btn:hover{background:var(--rust);border-color:var(--rust);color:#fff}
+.mapframe{position:relative;background:#2a2927;border:1px solid #3a3835;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.mapframe iframe{display:block;width:100%;height:min(78vh,760px);min-height:460px;border:0;background:#e9e4dc}
+.mapnote{font-size:.85rem;color:#a39d93;margin:14px 0 0}
+.stats{display:flex;gap:44px;margin-top:34px;flex-wrap:wrap}
+.stats div{font-weight:300;font-size:2.4rem;line-height:1}
+.stats small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#a39d93;margin-top:8px;font-weight:400}
+
+/* order */
+.order{background:var(--warm)}
+.order .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px}
+.order p{font-weight:300;color:#333;font-size:1.05rem}
+.steps{list-style:none;counter-reset:s;padding:0;margin:26px 0 0}
+.steps li{counter-increment:s;display:flex;gap:16px;margin-bottom:18px;font-size:.98rem}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:.85rem}
+form{background:#fff;padding:36px;border:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px}
+label{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid #cfc9c0;background:#fff;color:var(--ink);border-radius:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rust);outline-offset:0;border-color:var(--rust)}
+textarea{min-height:100px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.small{font-size:.84rem;color:var(--muted);margin:14px 0 0}
+.status{margin-top:18px;padding:14px 18px;display:none;font-size:.96rem}
+.status.ok{display:block;background:#eaf3ea;border-left:4px solid #3c7a3c}
+.status.err{display:block;background:#fbeaea;border-left:4px solid #b33}
+
+/* about + footer */
+.about .wrap{max-width:760px;text-align:center}
+.about p{font-weight:300;font-size:1.12rem;color:#333}
+footer{border-top:1px solid var(--rule);padding:38px 0 46px;text-align:center;font-size:.82rem;color:var(--muted);letter-spacing:.04em}
+footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
+
+/* responsive */
+@media (max-width:900px){
+  .poster .grid,.order .grid{grid-template-columns:1fr;gap:36px}
+  .frame{padding:28px 20px}
+  section{padding:64px 0}
+  .mosaic{grid-template-columns:repeat(6,1fr);max-width:620px}
+  .mosaic .tile:nth-child(n+43){display:none}
+}
+@media (max-width:720px){
+  .burger{display:block}
+  nav.main{position:absolute;top:60px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--rule);display:none;align-items:stretch}
+  nav.main.open{display:flex}
+  nav.main a{padding:16px 24px;border-top:1px solid var(--rule);font-size:.9rem}
+  nav.main a.cta{border:0;border-top:1px solid var(--rule);background:var(--ink);color:#fff}
+  .brand{font-size:.7rem;letter-spacing:.24em}
+  .brand em{font-size:.95rem}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .hero{padding:36px 0 20px}
+  .hero h1{letter-spacing:.3em;padding-left:.3em;font-size:clamp(1.15rem,6.2vw,2rem)}
+  .mosaic{grid-template-columns:repeat(4,1fr);gap:4px;padding:0 18px}
+  .mosaic .tile:nth-child(n+33){display:none}
+  .btn{width:100%;text-align:center}
+  .btns{flex-direction:column;padding:0 4px}
+  .row{grid-template-columns:1fr;gap:0}
+  form{padding:24px 18px}
+  .mapframe iframe{height:72vh;min-height:420px}
+  .stats{gap:28px}.stats div{font-size:2rem}
+  .facts li{flex-direction:column;gap:2px}.facts span:last-child{text-align:left}
+  .mapsec .head .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Philadelphia<em>Undercover</em></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#poster">The Poster</a>
+      <a href="#map">Interactive Map</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#order">Order</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+<section class="hero" style="padding-bottom:28px">
+  <div class="wrap">
+    <h1>Philadelphia<span class="sub">Undercover</span></h1>
+    <p class="lede">A poster of the city's manhole covers: cast iron, one at a time, photographed on the streets of Philadelphia.</p>
+    <div class="btns">
+      <a class="btn" href="#map">Explore the map</a>
+      <a class="btn ghost" href="#order">Order the poster</a>
+    </div>
+  </div>
+  <div class="mosaic" aria-label="A sample of the covers on the poster">
+<a class="tile" href="map/index.html#photo/IMG_4971" data-id="IMG_4971" aria-label="IMG_4971"><img src="map/thumbs/IMG_4971.jpg" alt="Manhole cover photo: IMG_4971" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4965" data-id="IMG_4965" aria-label="IMG_4965"><img src="map/thumbs/IMG_4965.jpg" alt="Manhole cover photo: IMG_4965" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_8074" data-id="IMG_8074" aria-label="IMG_8074"><img src="map/thumbs/IMG_8074.jpg" alt="Manhole cover photo: IMG_8074" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_6624" data-id="IMG_6624" aria-label="IMG_6624"><img src="map/thumbs/IMG_6624.jpg" alt="Manhole cover photo: IMG_6624" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_6468" data-id="IMG_6468" aria-label="IMG_6468"><img src="map/thumbs/IMG_6468.jpg" alt="Manhole cover photo: IMG_6468" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_8092" data-id="IMG_8092" aria-label="IMG_8092"><img src="map/thumbs/IMG_8092.jpg" alt="Manhole cover photo: IMG_8092" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5192" data-id="IMG_5192" aria-label="IMG_5192"><img src="map/thumbs/IMG_5192.jpg" alt="Manhole cover photo: IMG_5192" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/81C6C060-1574-4FCF-A4CE-C363A29C78FF_2025-04-22_at_5.17.02_PM" data-id="81C6C060-1574-4FCF-A4CE-C363A29C78FF_2025-04-22_at_5.17.02_PM" aria-label="81C6C060-1574-4FCF-A4CE-C363A29C78FF 2025-04-22 at 5.17.02 PM"><img src="map/thumbs/81C6C060-1574-4FCF-A4CE-C363A29C78FF_2025-04-22_at_5.17.02_PM.jpg" alt="Manhole cover photo: 81C6C060-1574-4FCF-A4CE-C363A29C78FF 2025-04-22 at 5.17.02 PM" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4616" data-id="IMG_4616" aria-label="IMG_4616"><img src="map/thumbs/IMG_4616.jpg" alt="Manhole cover photo: IMG_4616" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_8411" data-id="IMG_8411" aria-label="IMG_8411"><img src="map/thumbs/IMG_8411.jpg" alt="Manhole cover photo: IMG_8411" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5233" data-id="IMG_5233" aria-label="IMG_5233"><img src="map/thumbs/IMG_5233.jpg" alt="Manhole cover photo: IMG_5233" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4960" data-id="IMG_4960" aria-label="IMG_4960"><img src="map/thumbs/IMG_4960.jpg" alt="Manhole cover photo: IMG_4960" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5855" data-id="IMG_5855" aria-label="IMG_5855"><img src="map/thumbs/IMG_5855.jpg" alt="Manhole cover photo: IMG_5855" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_7975" data-id="IMG_7975" aria-label="IMG_7975"><img src="map/thumbs/IMG_7975.jpg" alt="Manhole cover photo: IMG_7975" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/B4C32947-ABA9-4B5D-8C02-FF6D02D1C924_2025-04-28_at_3.44.37_PM" data-id="B4C32947-ABA9-4B5D-8C02-FF6D02D1C924_2025-04-28_at_3.44.37_PM" aria-label="B4C32947-ABA9-4B5D-8C02-FF6D02D1C924 2025-04-28 at 3.44.37 PM"><img src="map/thumbs/B4C32947-ABA9-4B5D-8C02-FF6D02D1C924_2025-04-28_at_3.44.37_PM.jpg" alt="Manhole cover photo: B4C32947-ABA9-4B5D-8C02-FF6D02D1C924 2025-04-28 at 3.44.37 PM" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4469" data-id="IMG_4469" aria-label="IMG_4469 – 11th and Kater St"><img src="map/thumbs/IMG_4469.jpg" alt="Manhole cover photo: IMG_4469 – 11th and Kater St" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_7321" data-id="IMG_7321" aria-label="IMG_7321"><img src="map/thumbs/IMG_7321.jpg" alt="Manhole cover photo: IMG_7321" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5832" data-id="IMG_5832" aria-label="IMG_5832"><img src="map/thumbs/IMG_5832.jpg" alt="Manhole cover photo: IMG_5832" loading="eager" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/681E1F44-E9A7-4BB3-8265-58F0C6364C0A_2025-04-22_at_3.59.49_PM" data-id="681E1F44-E9A7-4BB3-8265-58F0C6364C0A_2025-04-22_at_3.59.49_PM" aria-label="681E1F44-E9A7-4BB3-8265-58F0C6364C0A 2025-04-22 at 3.59.49 PM"><img src="map/thumbs/681E1F44-E9A7-4BB3-8265-58F0C6364C0A_2025-04-22_at_3.59.49_PM.jpg" alt="Manhole cover photo: 681E1F44-E9A7-4BB3-8265-58F0C6364C0A 2025-04-22 at 3.59.49 PM" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4773" data-id="IMG_4773" aria-label="IMG_4773"><img src="map/thumbs/IMG_4773.jpg" alt="Manhole cover photo: IMG_4773" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4646" data-id="IMG_4646" aria-label="IMG_4646"><img src="map/thumbs/IMG_4646.jpg" alt="Manhole cover photo: IMG_4646" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5473" data-id="IMG_5473" aria-label="IMG_5473"><img src="map/thumbs/IMG_5473.jpg" alt="Manhole cover photo: IMG_5473" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_8303" data-id="IMG_8303" aria-label="IMG_8303"><img src="map/thumbs/IMG_8303.jpg" alt="Manhole cover photo: IMG_8303" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_8412" data-id="IMG_8412" aria-label="IMG_8412"><img src="map/thumbs/IMG_8412.jpg" alt="Manhole cover photo: IMG_8412" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5475" data-id="IMG_5475" aria-label="IMG_5475"><img src="map/thumbs/IMG_5475.jpg" alt="Manhole cover photo: IMG_5475" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4645" data-id="IMG_4645" aria-label="IMG_4645"><img src="map/thumbs/IMG_4645.jpg" alt="Manhole cover photo: IMG_4645" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_6021" data-id="IMG_6021" aria-label="IMG_6021"><img src="map/thumbs/IMG_6021.jpg" alt="Manhole cover photo: IMG_6021" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_3680" data-id="IMG_3680" aria-label="IMG_3680"><img src="map/thumbs/IMG_3680.jpg" alt="Manhole cover photo: IMG_3680" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/9357F245-072F-4210-8E0A-0028CA7E60DC_2025-04-21_at_1.16.51_PM_1" data-id="9357F245-072F-4210-8E0A-0028CA7E60DC_2025-04-21_at_1.16.51_PM_1" aria-label="9357F245-072F-4210-8E0A-0028CA7E60DC 2025-04-21 at 1.16.51 PM (1)"><img src="map/thumbs/9357F245-072F-4210-8E0A-0028CA7E60DC_2025-04-21_at_1.16.51_PM_1.jpg" alt="Manhole cover photo: 9357F245-072F-4210-8E0A-0028CA7E60DC 2025-04-21 at 1.16.51 PM (1)" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/9357F245-072F-4210-8E0A-0028CA7E60DC_2025-04-21_at_1.16.51_PM" data-id="9357F245-072F-4210-8E0A-0028CA7E60DC_2025-04-21_at_1.16.51_PM" aria-label="9357F245-072F-4210-8E0A-0028CA7E60DC 2025-04-21 at 1.16.51 PM"><img src="map/thumbs/9357F245-072F-4210-8E0A-0028CA7E60DC_2025-04-21_at_1.16.51_PM.jpg" alt="Manhole cover photo: 9357F245-072F-4210-8E0A-0028CA7E60DC 2025-04-21 at 1.16.51 PM" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4767" data-id="IMG_4767" aria-label="IMG_4767"><img src="map/thumbs/IMG_4767.jpg" alt="Manhole cover photo: IMG_4767" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5641" data-id="IMG_5641" aria-label="IMG_5641"><img src="map/thumbs/IMG_5641.jpg" alt="Manhole cover photo: IMG_5641" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_6425" data-id="IMG_6425" aria-label="IMG_6425"><img src="map/thumbs/IMG_6425.jpg" alt="Manhole cover photo: IMG_6425" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_7386" data-id="IMG_7386" aria-label="IMG_7386"><img src="map/thumbs/IMG_7386.jpg" alt="Manhole cover photo: IMG_7386" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/20260606_140642" data-id="20260606_140642" aria-label="20260606_140642"><img src="map/thumbs/20260606_140642.jpg" alt="Manhole cover photo: 20260606_140642" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4957" data-id="IMG_4957" aria-label="IMG_4957"><img src="map/thumbs/IMG_4957.jpg" alt="Manhole cover photo: IMG_4957" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4772" data-id="IMG_4772" aria-label="IMG_4772"><img src="map/thumbs/IMG_4772.jpg" alt="Manhole cover photo: IMG_4772" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5374" data-id="IMG_5374" aria-label="IMG_5374"><img src="map/thumbs/IMG_5374.jpg" alt="Manhole cover photo: IMG_5374" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5120" data-id="IMG_5120" aria-label="IMG_5120"><img src="map/thumbs/IMG_5120.jpg" alt="Manhole cover photo: IMG_5120" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5232" data-id="IMG_5232" aria-label="IMG_5232"><img src="map/thumbs/IMG_5232.jpg" alt="Manhole cover photo: IMG_5232" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_6487" data-id="IMG_6487" aria-label="IMG_6487"><img src="map/thumbs/IMG_6487.jpg" alt="Manhole cover photo: IMG_6487" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4964" data-id="IMG_4964" aria-label="IMG_4964"><img src="map/thumbs/IMG_4964.jpg" alt="Manhole cover photo: IMG_4964" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_6479" data-id="IMG_6479" aria-label="IMG_6479"><img src="map/thumbs/IMG_6479.jpg" alt="Manhole cover photo: IMG_6479" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_8301" data-id="IMG_8301" aria-label="IMG_8301"><img src="map/thumbs/IMG_8301.jpg" alt="Manhole cover photo: IMG_8301" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_7677" data-id="IMG_7677" aria-label="IMG_7677"><img src="map/thumbs/IMG_7677.jpg" alt="Manhole cover photo: IMG_7677" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4966" data-id="IMG_4966" aria-label="IMG_4966"><img src="map/thumbs/IMG_4966.jpg" alt="Manhole cover photo: IMG_4966" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4819" data-id="IMG_4819" aria-label="IMG_4819"><img src="map/thumbs/IMG_4819.jpg" alt="Manhole cover photo: IMG_4819" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4843" data-id="IMG_4843" aria-label="IMG_4843"><img src="map/thumbs/IMG_4843.jpg" alt="Manhole cover photo: IMG_4843" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5507" data-id="IMG_5507" aria-label="IMG_5507"><img src="map/thumbs/IMG_5507.jpg" alt="Manhole cover photo: IMG_5507" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_8305" data-id="IMG_8305" aria-label="IMG_8305"><img src="map/thumbs/IMG_8305.jpg" alt="Manhole cover photo: IMG_8305" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_8094" data-id="IMG_8094" aria-label="IMG_8094"><img src="map/thumbs/IMG_8094.jpg" alt="Manhole cover photo: IMG_8094" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4765" data-id="IMG_4765" aria-label="IMG_4765"><img src="map/thumbs/IMG_4765.jpg" alt="Manhole cover photo: IMG_4765" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5443" data-id="IMG_5443" aria-label="IMG_5443"><img src="map/thumbs/IMG_5443.jpg" alt="Manhole cover photo: IMG_5443" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4592" data-id="IMG_4592" aria-label="IMG_4592"><img src="map/thumbs/IMG_4592.jpg" alt="Manhole cover photo: IMG_4592" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5763" data-id="IMG_5763" aria-label="IMG_5763"><img src="map/thumbs/IMG_5763.jpg" alt="Manhole cover photo: IMG_5763" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5468" data-id="IMG_5468" aria-label="IMG_5468"><img src="map/thumbs/IMG_5468.jpg" alt="Manhole cover photo: IMG_5468" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_6190" data-id="IMG_6190" aria-label="IMG_6190"><img src="map/thumbs/IMG_6190.jpg" alt="Manhole cover photo: IMG_6190" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4852" data-id="IMG_4852" aria-label="IMG_4852"><img src="map/thumbs/IMG_4852.jpg" alt="Manhole cover photo: IMG_4852" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5477" data-id="IMG_5477" aria-label="IMG_5477"><img src="map/thumbs/IMG_5477.jpg" alt="Manhole cover photo: IMG_5477" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5112" data-id="IMG_5112" aria-label="IMG_5112"><img src="map/thumbs/IMG_5112.jpg" alt="Manhole cover photo: IMG_5112" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4566" data-id="IMG_4566" aria-label="IMG_4566 – Christian and Warnock between 11th and 10th"><img src="map/thumbs/IMG_4566.jpg" alt="Manhole cover photo: IMG_4566 – Christian and Warnock between 11th and 10th" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5518" data-id="IMG_5518" aria-label="IMG_5518"><img src="map/thumbs/IMG_5518.jpg" alt="Manhole cover photo: IMG_5518" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4809" data-id="IMG_4809" aria-label="IMG_4809"><img src="map/thumbs/IMG_4809.jpg" alt="Manhole cover photo: IMG_4809" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_6478" data-id="IMG_6478" aria-label="IMG_6478"><img src="map/thumbs/IMG_6478.jpg" alt="Manhole cover photo: IMG_6478" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5081" data-id="IMG_5081" aria-label="IMG_5081"><img src="map/thumbs/IMG_5081.jpg" alt="Manhole cover photo: IMG_5081" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4581" data-id="IMG_4581" aria-label="IMG_4581"><img src="map/thumbs/IMG_4581.jpg" alt="Manhole cover photo: IMG_4581" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5107" data-id="IMG_5107" aria-label="IMG_5107"><img src="map/thumbs/IMG_5107.jpg" alt="Manhole cover photo: IMG_5107" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5193" data-id="IMG_5193" aria-label="IMG_5193"><img src="map/thumbs/IMG_5193.jpg" alt="Manhole cover photo: IMG_5193" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_8310" data-id="IMG_8310" aria-label="IMG_8310"><img src="map/thumbs/IMG_8310.jpg" alt="Manhole cover photo: IMG_8310" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_5496" data-id="IMG_5496" aria-label="IMG_5496"><img src="map/thumbs/IMG_5496.jpg" alt="Manhole cover photo: IMG_5496" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4806" data-id="IMG_4806" aria-label="IMG_4806"><img src="map/thumbs/IMG_4806.jpg" alt="Manhole cover photo: IMG_4806" loading="lazy" width="150" height="200"></a>
+<a class="tile" href="map/index.html#photo/IMG_4920" data-id="IMG_4920" aria-label="IMG_4920"><img src="map/thumbs/IMG_4920.jpg" alt="Manhole cover photo: IMG_4920" loading="lazy" width="150" height="200"></a>
+  </div>
+  <p class="mosaic-note">Tap any cover to see its exact spot on the map</p>
+</section>
+
+<section class="poster" id="poster">
+  <div class="wrap grid">
+    <div class="frame"><img src="assets/poster.jpg" alt="The Philadelphia Undercover poster: a grid of 72 Philadelphia manhole covers under the title" width="830" height="1246"></div>
+    <div>
+      <p class="eyebrow">The Poster</p>
+      <h2>Seventy-two covers.<br><em>One city.</em></h2>
+      <p>You walk over them every day. <em>Philadelphia Undercover</em> gathers the city's manhole covers into a single print: water, sewer, steam, gas and telecom, from foundry-stamped classics to covers painted by the neighborhood.</p>
+      <p>Every cover on the poster is a real photograph taken on a real corner. Scan the QR code printed at the bottom to explore the full collection on the interactive map.</p>
+      <ul class="facts">
+        <li><span>Photographs</span><span>Eric L. Stern</span></li>
+        <li><span>Covers pictured</span><span>72 on the poster</span></li>
+        <li><span>On the map</span><span>182 and growing</span></li>
+        <li><span>Size &amp; price</span><span>Announced with online checkout</span></li>
+      </ul>
+      <p class="badge"><strong>Online checkout is coming soon.</strong> Until then, reserve your poster with the order form.</p>
+      <a class="btn" href="#order">Order the poster</a>
+    </div>
+  </div>
+</section>
+
+<section class="mapsec" id="map">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Interactive Map</p>
+        <h2>Find every cover<br>on the street.</h2>
+        <p>Each photograph is pinned to the corner where it was taken. Zoom in, tap a thumbnail, and see the full photo with its story.</p>
+      </div>
+      <a class="btn" href="map/index.html" target="_blank" rel="noopener">Open full screen</a>
+    </div>
+    <div class="mapframe">
+      <iframe id="mapfr" src="map/index.html" title="Interactive map of Philadelphia manhole covers" allowfullscreen></iframe>
+    </div>
+    <p class="mapnote">Pinch or scroll to zoom, drag to move. On a phone, use "Open full screen" for the roomiest view.</p>
+    <div class="stats">
+      <div>182<small>Covers mapped</small></div>
+      <div>1<small>City</small></div>
+      <div>0<small>Manholes opened</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Order</p>
+      <h2>Reserve your <em>poster</em></h2>
+      <p>Online checkout isn't ready yet, so orders come in through this form. Nothing is charged here.</p>
+      <ol class="steps">
+        <li><span>Send the form with your shipping details.</span></li>
+        <li><span>We email you to confirm price, shipping and payment.</span></li>
+        <li><span>Your poster is packed flat and on its way.</span></li>
+      </ol>
+    </div>
+    <form id="orderform" novalidate>
+      <div class="row">
+        <div class="field"><label for="name">Full name *</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="qty">Quantity *</label>
+          <select id="qty" name="quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+ (tell us below)</option></select></div>
+      </div>
+      <div class="field"><label for="addr">Street address *</label><input id="addr" name="address" autocomplete="street-address" required></div>
+      <div class="row">
+        <div class="field"><label for="city">City *</label><input id="city" name="city" autocomplete="address-level2" required></div>
+        <div class="row" style="gap:18px">
+          <div class="field"><label for="state">State *</label><input id="state" name="state" autocomplete="address-level1" required></div>
+          <div class="field"><label for="zip">ZIP *</label><input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" required></div>
+        </div>
+      </div>
+      <div class="field"><label for="notes">Notes or gift message</label><textarea id="notes" name="notes"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="send">Send my order request</button>
+      <p class="small">We use your details only to fulfil this order.</p>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>Look <em>down</em>.</h2>
+    <p>Philadelphia Undercover is a photographic project by Eric L. Stern: a walking survey of the city's manhole covers, from the foundry marks of Philadelphia ironworks to utility logos and the occasional splash of paint. The poster is the print edition. The map is the full archive.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="yr">2026</span> Eric L. Stern &nbsp;|&nbsp; <a href="https://manholeposters.com">manholeposters.com</a></div>
+</footer>
+
+<script>
+/* ===== Site settings: edit these two lines ===== */
+const ORDER_EMAIL   = "orders@manholeposters.com";  // where order requests are sent (mailto fallback)
+const FORM_ENDPOINT = "";  // optional: a Formspree/Getform/Netlify URL. When set, orders post there instead of opening email.
+/* =============================================== */
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// mobile menu
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+// each mosaic photo is a real link to its exact spot in the map (map/index.html#photo/ID).
+// A plain click shows it in the embedded map; ctrl/cmd/middle-click opens the full-screen map.
+const fr=document.getElementById('mapfr');
+let frReady=false; fr.addEventListener('load',()=>{frReady=true});
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return;   // let the browser open the link
+  e.preventDefault();
+  const h='#photo/'+encodeURIComponent(t.dataset.id);
+  let ok=false;
+  if(frReady){try{fr.contentWindow.location.hash=h;ok=true}catch(_){}}
+  if(!ok) fr.src='map/index.html'+h;
+  document.getElementById('map').scrollIntoView({behavior:'smooth'});
+}));
+
+// order form
+const f=document.getElementById('orderform'),st=document.getElementById('status');
+function show(cls,msg){st.className='status '+cls;st.textContent=msg}
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(f.website.value) return; // honeypot
+  const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim());
+  if(bad){bad.focus();return show('err','Please fill in the required fields.')}
+  if(!/^\S+@\S+\.\S+$/.test(f.email.value)){f.email.focus();return show('err','Please enter a valid email address.')}
+  const d=Object.fromEntries(new FormData(f)); delete d.website;
+  d.poster='Philadelphia Undercover';
+  if(FORM_ENDPOINT){
+    try{
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+      if(!r.ok) throw 0;
+      f.reset();return show('ok','Thank you! Your order request is in. We\u2019ll email you to confirm price, shipping and payment.');
+    }catch(_){return show('err','Sorry, that didn\u2019t go through. Please try again or email '+ORDER_EMAIL+'.')}
+  }
+  const body=['Poster: Philadelphia Undercover','Quantity: '+d.quantity,'','Name: '+d.name,'Email: '+d.email,'Phone: '+(d.phone||''),
+    'Ship to: '+d.address+', '+d.city+', '+d.state+' '+d.zip,'','Notes: '+(d.notes||'')].join('\n');
+  location.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent('Poster order: Philadelphia Undercover')+'&body='+encodeURIComponent(body);
+  show('ok','Your email app should now open with your order request filled in. Just press send. If nothing opens, email '+ORDER_EMAIL+'.');
+});
+</script>
+</body>
+</html>
