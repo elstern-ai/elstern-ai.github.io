@@ -1,0 +1,10 @@
+Copyright (c) Eric L. Stern | manholecovers.com
+All Rights Reserved.
+
+Permission is granted to view and execute this software solely for personal, 
+non-commercial, and educational purposes. 
+
+You may NOT:
+1. Use this software or its source code for any commercial purpose or any derivative work whatsoever.
+2. Distribute, sublicense, or publish modified or unmodified versions of this code.
+3. Remove or alter this copyright notice.
